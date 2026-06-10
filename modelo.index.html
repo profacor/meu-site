@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profª Andréia Campos - Matemática & Inovação</title>
+    
+    <!-- Importação dos Ícones do Bootstrap via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Paleta de Cores Educacional e Tecnológica */
+        :root {
+            --primary: #4f46e5;       /* Violeta */
+            --accent: #0ea5e9;        /* Ciano Robótica */
+            --dark: #0f172a;          /* Azul Noturno */
+            --card-bg: #ffffff;
+            --light-bg: #f8fafc;      /* Cinza claro */
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* NAVBAR */
+        header {
+            background-color: var(--dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 22px;
+        }
+
+        nav ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        .nav-github {
+            border: 1px solid var(--accent);
+            padding: 6px 14px;
+            border-radius: 6px;
+            color: var(--accent) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-github:hover {
+            background-color: var(--accent);
+            color: var(--dark) !important;
+        }
+
+        /* HERO SECTION */
+        #inicio {
+            background: linear-gradient(135deg, var(--dark), #2e1065);
+            color: #fff;
+            padding: 160px 0 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        #inicio h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        #inicio h1 span {
+            color: var(--accent);
+        }
+
+        #inicio p {
+            font-size: 19px;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .tags-escolas {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .tag-badge {
+            background-color: rgba(14, 165, 233, 0.15);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        /* SEÇÕES GERAIS */
+        .secao {
+            padding: 90px 0;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .subtitulo-secao {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        /* SOBRE E FORMAÇÃO (ATUALIZADO COM ICONE DE CORUJA) */
+        #sobre {
+            background-color: #fff;
+        }
+
+        .grid-sobre {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .coluna-foto {
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-coruja-container {
+            width: 100%;
+            max-width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2);
+            border: 4px solid #fff;
+            outline: 2px solid var(--accent);
+        }
+
+        /* Elemento de Coruja usando DiceBear para gerar vetor limpo */
+        .foto-perfil {
+            width: 75%;
+            height: 75%;
+            object-fit: contain;
+        }
+
+        .perfil-texto h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .perfil-texto p {
+            margin-bottom: 15px;
+            color: #475569;
+            text-align: justify;
+        }
+
+        .formacao-box {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-top: 25px;
+        }
+
+        .cards-formacao-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card-formacao {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .card-formacao h4 {
+            color: var(--dark);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .card-formacao p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* FILOSOFIA PEDAGÓGICA */
+        #filosofia {
+            background: linear-gradient(to right, var(--primary), #3b82f6);
+            color: white;
+            text-align: center;
+        }
+
+        .quote-box {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .quote-box i {
+            font-size: 40px;
+            color: var(--accent);
+            opacity: 0.6;
+        }
+
+        .quote-box h3 {
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .pilar-card {
+            background: rgba(25, 25, 25, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pilar-card i {
+            font-size: 28px;
+            color: var(--accent);
+        }
+
+        .pilar-card div {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* ECOSSISTEMA INTERATIVO (JAVASCRIPT) */
+        #atuacao {
+            background-color: #f1f5f9;
+        }
+
+        .abas-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-aba {
+            background-color: #fff;
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .btn-aba i {
+            margin-right: 8px;
+        }
+
+        .btn-aba.ativo, .btn-aba:hover {
+            background-color: var(--dark);
+            color: #fff;
+            border-color: var(--dark);
+        }
+
+        .conteudo-dinamico {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .header-painel {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .header-painel h3 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .grid-turmas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card-turma {
+            background: var(--light-bg);
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .card-turma:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .bg-tech { background-color: rgba(79, 70, 229, 0.1); color: var(--primary); }
+        .bg-mat { background-color: rgba(14, 165, 233, 0.1); color: var(--accent); }
+
+        .card-turma h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .card-turma p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 992px) {
+            .grid-sobre {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .cards-formacao-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            #inicio h1 {
+                font-size: 32px;
+            }
+            .abas-container {
+                flex-direction: column;
+            }
+            .conteudo-dinamico {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV DE NAVEGAÇÃO -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Profª Andréia Campos<span>.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#filosofia">Filosofia</a></li>
+                    <li><a href="#atuacao">Minhas Turmas</a></li>
+                    <li><a href="https://github.com/profacor" target="_blank" class="nav-github"><i class="bi bi-github"></i> GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO / SEÇÃO BOAS-VINDAS -->
+    <section id="inicio">
+        <div class="container">
+            <div class="tags-escolas">
+                <span class="tag-badge"><i class="bi bi-building"></i> Estado: C. E. Lourdes Alves Melo</span>
+                <span class="tag-badge"><i class="bi bi-mortarboard"></i> Município: Robótica Educacional</span>
+            </div>
+            <h1>Aprender, Inovar e <span>Protagonizar</span></h1>
+            <h2 style="font-size: 24px; font-weight: 500; margin-top: 15px; color: #cbd5e1;">Sou Andréia Campos, professora de Matemática, Robótica e Inovação.</h2>
+            <p>Unindo os fundamentos da Matemática à criatividade da Robótica e da Inteligência Artificial para preparar cidadãos críticos e conectados.</p>
+        </div>
+    </section>
+
+    <!-- SOBRE MIM & FORMAÇÃO -->
+    <section id="sobre" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Sobre Mim</h2>
+            <div class="subtitulo-secao">Conheça minha trajetória acadêmica e profissional</div>
+            
+            <div class="grid-sobre">
+                <!-- Coluna do Avatar Temático de Coruja (Símbolo da Pedagogia) -->
+                <div class="coluna-foto">
+                    <div class="avatar-coruja-container">
+                        <img src="https://api.dicebear.com/7.x/icons/svg?icon=award&iconColor=0ea5e9" alt="Símbolo de Conhecimento Coruja" class="foto-perfil" id="avatarIcon">
+                    </div>
+                </div>
+                
+                <!-- Coluna do Perfil e Qualificações -->
+                <div class="perfil-texto">
+                    <h3>Professora Andréia Campos de Oliveira</h3>
+                    <p>Atuo de forma ampla no cenário educacional, dividindo minhas práticas entre a rede estadual (como professora PSS) e a rede municipal de ensino (como professora concursada). Diante de uma rotina dinâmica com tantas turmas, a <strong>organização</strong> é a minha base e a <strong>pontualidade</strong> é, sem dúvidas, o meu sobrenome.</p>
+                    <p>Meu foco central é desenvolver o pensamento lógico e tecnológico através do fazer prático. Acredito firmemente que a tecnologia aplicada com intencionalidade pedagógica desenvolve habilidades essenciais para o futuro, permitindo que o estudante aprenda a investigar problemas e desenhar suas próprias soluções com autonomia e protagonismo.</p>
+                    
+                    <a href="https://github.com/profacor" target="_blank" style="display: inline-block; margin-top: 10px; background-color: var(--dark); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                        <i class="bi bi-folder-symlink me-2"></i> Repositório de Códigos no GitHub
+                    </a>
+
+                    <div class="formacao-box">
+                        <h3 style="font-size: 18px; margin-bottom: 15px; color: var(--dark); text-align: left;"><i class="bi bi-award text-primary me-2"></i>Formação Acadêmica</h3>
+                        <div class="cards-formacao-container">
+                            <div class="card-formacao">
+                                <h4>Licenciatura em Matemática</h4>
+                                <p>FAFIPREVE - Faculdade de Ciências e Letras de Presidente Venceslau - SP</p>
+                            </div>
+                            <div class="card-formacao">
+                                <h4>Segunda Licenciatura: Pedagogia</h4>
+                                <p>UNINTER - Centro Universitário Internacional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILOSOFIA PEDAGÓGICA -->
+    <section id="filosofia" class="secao">
+        <div class="container">
+            <div class="quote-box">
+                <i class="bi bi-quote"></i>
+                <h3>"Minha prática pedagógica fundamenta-se na valorização do estudante como protagonista do processo educativo, promovendo ambientes de aprendizagem acolhedores, participativos e inclusivos."</h3>
+                
+                <div class="pilares-grid">
+                    <div class="pilar-card">
+                        <i class="bi bi-lightbulb"></i>
+                        <div>Criatividade</div>
+                    </div>
+                    <div class="pilar-card">
+                        <i class="bi bi-people"></i>
+                        <div>Colaboração</div>
+                    </div>
+                    <div class="pilar-card">
+                        <i class="bi bi-cpu"></i>
+                        <div>Inovação</div>
+                    </div>
+                    <div class="pilar-card">
+                        <i class="bi bi-compass"></i>
+                        <div>Autonomia</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOSSISTEMA DE TURMAS (INTERATIVO COM JAVASCRIPT) -->
+    <section id="atuacao" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Prática Docente e Organização</h2>
+            <div class="subtitulo-secao">Navegue pelas redes de ensino para ver as turmas e componentes deste ano letivo</div>
+            
+            <!-- Abas Controladoras -->
+            <div class="abas-container">
+                <button class="btn-aba ativo" onclick="alternarRede('estadual')">
+                    <i class="bi bi-diagram-3"></i> Rede Estadual (PSS)
+                </button>
+                <button class="btn-aba" onclick="alternarRede('municipal')">
+                    <i class="bi bi-backpack"></i> Rede Municipal (Concursada)
+                </button>
+            </div>
+
+            <!-- Painel de Exibição Dinâmica -->
+            <div class="conteudo-dinamico" id="painelAtuacao">
+                <!-- O conteúdo padrão inicial é injetado dinamicamente via JS (Rede Estadual) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Profª Andréia Campos de Oliveira. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 13px; color: #64748b;">
+                Tecnologia educacional documentada no <a href="https://github.com/profacor" target="_blank"><i class="bi bi-github"></i> github.com/profacor</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Banco de dados centralizado do ano letivo da Professora
+        const dadosDocencia = {
+            estadual: {
+                local: "Colégio Estadual Lourdes Alves Melo (Itaguajé - PR)",
+                descricao: "Foco no desenvolvimento do pensamento computacional, algoritmos, Inteligência Artificial e consolidação de competências matemáticas essenciais no Ensino Fundamental II e Ensino Médio.",
+                turmas: [
+                    { nome: "7º Ano A", componente: "Programação e Robótica", tipo: "tech", detalhe: "Introdução à lógica computacional e blocos lógicos." },
+                    { nome: "7º Ano B", componente: "Programação e Robótica", tipo: "tech", detalhe: "Desenvolvimento de protótipos e robótica criativa." },
+                    { nome: "8º Ano A", componente: "Programação e Robótica", tipo: "tech", detalhe: "Automação básica e resolução de problemas práticos." },
+                    { nome: "8º Ano B", componente: "Programação e Robótica", tipo: "tech", detalhe: "Pensamento algorítmico voltado a circuitos lógicos." },
+                    { nome: "9º Ano B", componente: "Matemática", tipo: "mat", detalhe: "Consolidação da Álgebra, Geometria e transição ao Ensino Médio." },
+                    { nome: "1º Ano A", componente: "Programação e IA", tipo: "tech", detalhe: "Conceitos de Machine Learning e o impacto social da IA." },
+                    { nome: "1º Ano B", componente: "Programação e IA", tipo: "tech", detalhe: "Algoritmos modernos, análise de dados e inovação digital." },
+                    { nome: "2º Ano B", componente: "Programação", tipo: "tech", detalhe: "Lógica de programação avançada e estruturação de sistemas." },
+                    { nome: "3º Ano B", componente: "Recomposição de Matemática", tipo: "mat", detalhe: "Resgate e nivelamento de competências para o encerramento do ciclo básico." }
+                ]
+            },
+            municipal: {
+                local: "Rede Municipal de Ensino (Ensino Fundamental I)",
+                descricao: "Aplicação pioneira da Robótica Educacional ativa. Através de metodologias investigativas, os pequenos alunos desenvolvem autonomia, coordenação espacial e criatividade construindo projetos concretos.",
+                turmas: [
+                    { nome: "4ºs Anos", componente: "Robótica Educacional", tipo: "tech", detalhe: "4 turmas atendidas. Estímulo à experimentação mecânica inicial e trabalho em equipe." },
+                    { nome: "5ºs Anos", componente: "Robótica Educacional", tipo: "tech", detalhe: "4 turmas atendidas. Criação de projetos guiados por desafios práticos e programação visual básica." }
+                ]
+            }
+        };
+
+        // Injeta uma simpática ilustração vetorial de coruja via Open-Source API direto no carregamento
+        document.getElementById('avatarIcon').src = "https://openmoji.org/data/color/svg/1F989.svg";
+
+        // Função responsável por atualizar o DOM dinamicamente
+        function alternarRede(redeID) {
+            const painel = document.getElementById('painelAtuacao');
+            const infoRede = dadosDocencia[redeID];
+            
+            let htmlConteudo = `
+                <div class="header-painel">
+                    <h3>${infoRede.local}</h3>
+                    <p style="color: var(--text-muted); margin-top: 8px; font-size: 15px;">${infoRede.descricao}</p>
+                </div>
+                <div class="grid-turmas">
+            `;
+            
+            infoRede.turmas.forEach(turma => {
+                const classeBadge = turma.tipo === 'tech' ? 'bg-tech' : 'bg-mat';
+                const iconeIcon = turma.tipo === 'tech' ? 'bi-cpu' : 'bi-plus-slash-minus';
+                
+                htmlConteudo += `
+                    <div class="card-turma">
+                        <span class="badge-tag ${classeBadge}">
+                            <i class="bi ${iconeIcon} me-1"></i> ${turma.componente}
+                        </span>
+                        <h4>${turma.nome}</h4>
+                        <p>${turma.detalhe}</p>
+                    </div>
+                `;
+            });
+            
+            htmlConteudo += `</div>`;
+            painel.innerHTML = htmlConteudo;
+
+            const botoes = document.querySelectorAll('.btn-aba');
+            botoes.forEach(btn => btn.classList.remove('ativo'));
+            event.currentTarget.classList.add('ativo');
+        }
+
+        window.onload = function() {
+            window.alternarRede('estadual');
+        };
+    </script>
+</body>
+</html>
